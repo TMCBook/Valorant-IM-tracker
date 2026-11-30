@@ -10,7 +10,7 @@ export type Viewer = {
   discord: DiscordId | null;
   /** The profile this account has claimed. */
   player: Player | null;
-  /** Admins, captains and players can all upload results. */
+  /** Only admins upload match results. */
   canUpload: boolean;
 };
 
@@ -46,14 +46,14 @@ export async function getViewer(): Promise<Viewer | null> {
     isAdmin,
     discord: discordOf(user),
     player: player ?? null,
-    canUpload: isAdmin || !!player,
+    canUpload: isAdmin,
   };
 }
 
 export async function requireUploader() {
   const v = await getViewer();
   if (!v) throw new Error("Sign in first.");
-  if (!v.canUpload) throw new Error("Link your account to a player on the Account page first.");
+  if (!v.canUpload) throw new Error("Only league admins can upload match results.");
   return v;
 }
 

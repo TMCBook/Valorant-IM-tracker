@@ -23,9 +23,8 @@ export default async function UploadPage({
   }
   if (!viewer.canUpload) {
     return (
-      <p>
-        Claim your player profile to upload results.
-        <Link href="/account" className="btn btn-primary ml-3">Claim your profile</Link>
+      <p className="text-zinc-300">
+        Only league admins can upload match results. If a result is missing, message an admin.
       </p>
     );
   }

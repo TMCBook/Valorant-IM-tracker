@@ -54,10 +54,9 @@ export default async function AccountPage() {
               <span className="text-lg font-semibold">{riotId(viewer.player)}</span>
               {viewer.player.team_id && <span className="text-zinc-400"> · {teamName.get(viewer.player.team_id)}</span>}
             </p>
-            <p className="text-sm text-zinc-500">You can upload match results.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link href={`/players/${viewer.player.id}`} className="btn btn-secondary">View my profile</Link>
-              <Link href="/upload" className="btn btn-primary">Upload a result</Link>
+              {viewer.canUpload && <Link href="/upload" className="btn btn-primary">Upload a result</Link>}
             </div>
           </div>
           <div className="space-y-2 border-t border-zinc-800 pt-4">
@@ -88,7 +87,7 @@ export default async function AccountPage() {
           <div>
             <h2 className="font-semibold">Claim your player profile</h2>
             <p className="text-sm text-zinc-400">
-              Claiming links your account to your stats, lets you upload results, and lets you update your Riot ID if you rename.
+              Claiming links your account to your stats and lets you update your Riot ID if you rename.
             </p>
           </div>
 

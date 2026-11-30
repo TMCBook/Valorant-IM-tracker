@@ -2,7 +2,7 @@
 
 Stats, match history and standings for a college intramural Valorant league.
 
-- **Screenshot upload**: admins, captains or players upload the end-of-match scoreboard. Claude reads every player's agent, ACS, K/D/A, econ, first bloods, plants and defuses, plus the map and round score. The uploader checks the numbers on a review screen, then saves.
+- **Screenshot upload**: league admins upload the end-of-match scoreboard. Claude reads every player's agent, ACS, K/D/A, econ, first bloods, plants and defuses, plus the map and round score. The uploader checks the numbers on a review screen, then saves.
 - **Player pages**: career totals, win rate, recent form, per-agent breakdown and full map-by-map history.
 - **Teams**: standings (series, maps, round difference), rosters and match history.
 - **Matches**: per-map scoreboards with a link to the original screenshot.
@@ -56,7 +56,7 @@ The script works out the teams from roster names, groups maps between the same t
 ## Running a season
 1. **Admin → Sync from Challonge**: paste the tournament URL. This creates the teams and matches.
 2. **Add players**: on the Admin page, enter each Riot ID (`Name#TAG`) and pick a team, and mark captains. Players you skip here can also be added while reviewing an upload.
-3. **Players sign in** and pick their Riot ID on the Account page. Anyone linked to a player can upload results.
+3. **Players sign in** and pick their Riot ID on the Account page. Linking shows their stats as theirs and lets them fix their Riot ID; only admins upload results.
 4. **After each map**, open Upload result, pick the match, choose the map number and upload the scoreboard. Check the numbers and save. Tick "last map of the series" on the final map so the match is marked complete and the winner is recorded.
 
 Mistakes: an admin can delete a map from the match page and re-upload it.
