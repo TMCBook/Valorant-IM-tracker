@@ -4,6 +4,10 @@
   --font-sans: var(--font-geist-sans);
 }
 
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -23,29 +27,187 @@ body {
 }
 .stat-table tbody tr {
   @apply border-t border-zinc-800;
+  transition: background-color 150ms var(--ease-out);
+}
+.stat-table tbody tr:hover {
+  background-color: rgb(39 39 42 / 0.35);
 }
 .card {
   @apply rounded-lg border border-zinc-800 bg-zinc-900/50;
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.card:hover {
+  border-color: var(--color-zinc-700);
+}
+
+/* Links inside text: colour fades instead of snapping. */
+a {
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
 /* Buttons. Use on <button>, <a> or <Link>:
    btn btn-primary    main action (rose)
    btn btn-secondary  everything else (outlined)
    btn btn-danger     destructive (delete, unlink)
-   add btn-sm for compact buttons inside tables/cards */
+   add btn-sm for compact buttons inside tables/cards
+   Hover lifts the button and lights it up; pressing pushes it back down. */
 .btn {
   @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-semibold
-    whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out),
+    background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 60ms;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-rose-400);
+  outline-offset: 2px;
 }
 .btn-sm {
   @apply px-2.5 py-1 text-xs;
 }
 .btn-primary {
-  @apply bg-rose-600 text-white hover:bg-rose-500;
+  @apply bg-rose-600 text-white;
+  box-shadow: 0 0 0 0 rgb(244 63 94 / 0);
+}
+.btn-primary:not(:disabled):hover {
+  @apply bg-rose-500;
+  box-shadow: 0 6px 20px -6px rgb(244 63 94 / 0.6);
 }
 .btn-secondary {
-  @apply border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500 hover:bg-zinc-800;
+  @apply border border-zinc-700 bg-zinc-900 text-zinc-200;
+}
+.btn-secondary:not(:disabled):hover {
+  @apply border-zinc-500 bg-zinc-800 text-white;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.8);
 }
 .btn-danger {
-  @apply border border-red-900/70 bg-transparent text-red-300 hover:bg-red-950;
+  @apply border border-red-900/70 bg-transparent text-red-300;
+}
+.btn-danger:not(:disabled):hover {
+  @apply border-red-700 bg-red-950 text-red-200;
+  box-shadow: 0 6px 18px -8px rgb(239 68 68 / 0.5);
+}
+
+/* Form fields: soft focus glow. */
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select, textarea {
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-rose-500);
+  box-shadow: 0 0 0 3px rgb(244 63 94 / 0.2);
+}
+
+/* ---- Top bar ---- */
+.nav-link {
+  @apply relative py-1 text-zinc-300;
+}
+.nav-link::after {
+  content: "";
+  @apply absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-rose-500;
+  transform: scaleX(0);
+  transition: transform 250ms var(--ease-out);
+}
+.nav-link:hover {
+  @apply text-white;
+}
+.nav-link:hover::after {
+  transform: scaleX(0.6);
+}
+.nav-link[data-active] {
+  @apply text-white;
+}
+.nav-link[data-active]::after {
+  transform: scaleX(1);
+}
+.brand {
+  transition: color 200ms var(--ease-out), text-shadow 200ms var(--ease-out);
+}
+.brand:hover {
+  @apply text-rose-300;
+  text-shadow: 0 0 18px rgb(244 63 94 / 0.6);
+}
+
+/* Rows that are links (match lists): a rose bar slides in on the left. */
+.row-link {
+  @apply relative;
+}
+.row-link::before {
+  content: "";
+  @apply absolute inset-y-1 left-0 w-0.5 rounded-full bg-rose-500;
+  transform: scaleY(0);
+  transition: transform 200ms var(--ease-out);
+}
+.row-link:hover::before {
+  transform: scaleY(1);
+}
+
+/* ---- Page transitions ---- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes expand-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.page-enter {
+  animation: fade-in 250ms var(--ease-out) both;
+}
+/* Sections on a page come in one after another. */
+.page-enter > * > * {
+  animation: fade-up 400ms var(--ease-out) both;
+}
+.page-enter > * > *:nth-child(2) { animation-delay: 50ms; }
+.page-enter > * > *:nth-child(3) { animation-delay: 100ms; }
+.page-enter > * > *:nth-child(4) { animation-delay: 150ms; }
+.page-enter > * > *:nth-child(n + 5) { animation-delay: 200ms; }
+
+ /* Collapsible <details> sections slide their contents in when opened. */
+details[open] > :not(summary) {
+  animation: expand-in 250ms var(--ease-out) both;
+}
+summary {
+  transition: color 150ms var(--ease-out);
+}
+summary:hover {
+  color: var(--color-zinc-200);
+}
+
+.expand-in {
+  animation: expand-in 250ms var(--ease-out) both;
+}
+.fade-in {
+  animation: fade-in 250ms var(--ease-out) both;
+}
+
+.skeleton {
+  @apply rounded-lg;
+  background: linear-gradient(90deg, var(--color-zinc-900) 25%, var(--color-zinc-800) 50%, var(--color-zinc-900) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite, fade-in 200ms ease-out both;
+}
+
+/* Anyone who has asked their system for less motion gets none. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

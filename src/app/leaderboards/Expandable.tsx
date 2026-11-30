@@ -18,7 +18,7 @@ export function Board({ title, note, entries, top = 5 }: { title: string; note?:
       {entries.length ? (
         <ol className={`space-y-2 ${open ? "max-h-96 overflow-y-auto pr-1" : ""}`}>
           {shown.map((e, i) => (
-            <li key={e.id + i} className="flex items-center gap-3 text-sm">
+            <li key={e.id + i} className={`flex items-center gap-3 text-sm ${i >= top ? "expand-in" : ""}`}>
               <span className={`w-6 text-right tabular-nums ${i === 0 ? "font-bold text-amber-300" : "text-zinc-500"}`}>{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <Link href={e.href ?? "#"} className="block truncate font-medium hover:text-rose-400">{e.name}</Link>
@@ -81,13 +81,16 @@ export function BreakdownTable({ firstColumn, rows }: { firstColumn: string; row
                   <td>{r.leader?.maps ?? "–"}</td>
                   <td className="text-zinc-500">{r.totalMaps}</td>
                   <td>
-                    <span className="btn btn-secondary btn-sm">{isOpen ? "Hide" : `All ${r.ranking.length}`}</span>
+                    <span className="btn btn-secondary btn-sm">
+                      {isOpen ? "Hide" : `All ${r.ranking.length}`}
+                      <span className={`inline-block transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden>▾</span>
+                    </span>
                   </td>
                 </tr>
                 {isOpen && (
                   <tr>
                     <td colSpan={6} className="!p-0">
-                      <div className="border-y border-zinc-800 bg-zinc-950/60 px-3 py-3">
+                      <div className="expand-in border-y border-zinc-800 bg-zinc-950/60 px-3 py-3">
                         <table className="stat-table">
                           <thead>
                             <tr><th>#</th><th className="!text-left">Player</th><th className="!text-left">Team</th><th>Maps</th><th>K/D</th><th>Kills/map</th><th>Win %</th><th>FB</th></tr>

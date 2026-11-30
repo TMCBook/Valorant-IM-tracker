@@ -25,7 +25,7 @@ export default function MatchList({
         );
         return (
           <li key={m.id}>
-            <Link href={`/matches/${m.id}`} className="flex items-center gap-3 px-3 py-2 hover:bg-zinc-900">
+            <Link href={`/matches/${m.id}`} className="row-link flex items-center gap-3 px-3 py-2 hover:bg-zinc-800/40">
               <span className="flex-1">
                 {name(m.team_a_id)} <span className="text-zinc-500">vs</span> {name(m.team_b_id)}
               </span>
